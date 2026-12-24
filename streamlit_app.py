@@ -49,6 +49,7 @@ CHOICES = [
     "ULTRACEMCO",
     "BAJFINANCE",
 ]
+NO_TOOLBAR = {"displayModeBar": False}  # on phones it covers the chart titles
 PERIODS = ["Example: Apr 2020 to Dec 2022", "Last 5 years", "Last 3 years", "Choose dates"]
 
 
@@ -154,11 +155,9 @@ if (card["Sharpe"] < 0).any():
 colors = stock_colors([str(c) for c in prices.columns])
 for pair in (BAR_PANELS[:2], BAR_PANELS[2:]):
     for column, name in zip(st.columns(2), pair, strict=True):
-        column.plotly_chart(
-            score_bars(card, name, colors), theme=None, config={"displayModeBar": False}
-        )
-st.plotly_chart(growth_lines(prices, colors), theme=None)
-st.plotly_chart(drawdown_lines(prices, card, colors), theme=None)
+        column.plotly_chart(score_bars(card, name, colors), theme=None, config=NO_TOOLBAR)
+st.plotly_chart(growth_lines(prices, colors), theme=None, config=NO_TOOLBAR)
+st.plotly_chart(drawdown_lines(prices, card, colors), theme=None, config=NO_TOOLBAR)
 
 if live:
     st.subheader("Is this period typical?")

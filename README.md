@@ -5,6 +5,8 @@
 The stock that returned the most isn't always the one worth holding. Risk decides that. This
 dashboard scores five Nifty stocks on Sharpe, Sortino and max drawdown in pandas, then ranks them.
 
+**[Open the live app](https://sharpe-ratio-dashboard-aelcnktjwdkxsp8famppml.streamlit.app/)**
+
 ![INFY returned the most, but ITC ranks first](docs/dashboard.png)
 
 ## Result
